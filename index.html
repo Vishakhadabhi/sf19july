@@ -1,0 +1,102 @@
+<html>
+	<head>
+		<title>Factorial Finder App</title>
+		<style>
+			*{
+				font-size:50px;
+				text-align:center;
+				font-family:Cambria;
+			}
+			body{
+				background-color:linen;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Factorial Finder App</h1>
+		<form onsubmit="find(event)">
+			<input type="number"
+				id="num"
+				placeholder="Enter Integer"
+			/>
+			<br/><br/>
+			<input type="submit"
+				value="M1"
+			/>
+			<input type="submit"
+				value="M2"
+			/>
+			<input type="submit"
+				value="M3"
+			/>
+		</form>
+			<h2 id="msg"></h2>
+		<script>
+			function find(event)
+			{
+				event.preventDefault();	
+				let num = document.getElementById("num");
+				let msg = document.getElementById("msg");
+				let action = document.activeElement.value;
+
+				if(num.value==="")
+				{
+					alert("Please Enter Integer ");
+					msg.textContent="";
+					num.focus;
+					return;
+				}
+				let n = parseInt(num.value);
+				if(n<0)
+				{
+					alert("n should not be less than 0 ");
+					msg.textContent="";
+					num.focus;
+					return;
+				}	
+				if(action==="M1")
+				{
+					let i=1,fact=1;
+					while(i<=n)
+					{
+						fact=fact*i;
+						i++;
+					}
+					msg.textContent = "M1-->fact = " + fact;
+				}
+				else if(action==="M2")
+				{
+					let i=1,fact=1;
+					do
+					{
+						fact=fact*i;
+						i++;
+					}while(i<=n)
+					msg.textContent = "M2-->fact = " + fact;
+				}
+				else if(action==="M3")
+				{
+					let fact=1;
+					for(let i=1;i<=n;i++)
+					{
+						fact=fact*i;
+						
+					}
+					msg.textContent = "M3-->fact = " + fact;
+				}
+
+			}		
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
